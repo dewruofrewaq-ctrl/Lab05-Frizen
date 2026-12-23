@@ -139,3 +139,34 @@
 
     Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}");
 }
+
+
+{ // Индивидуальный вариант №3: режим работы магазина
+    Console.Write("Введите день недели: ");
+    string weekDay = Console.ReadLine()!.Trim().ToLower();
+
+    string workHours = weekDay switch
+    {
+        "понедельник" or "вторник" or "среда" or "четверг" or "пятница" => "9:00 - 21:00",
+        "суббота" => "10:00 - 20:00",
+        "воскресенье" => "10:00 - 18:00",
+        _ => "День не распознан"
+    };
+    Console.WriteLine(workHours);
+}
+
+{ // Индивидуальный вариант №9: тариф по времени
+    Console.Write("Введите час (0–23): ");
+    int currentHour = int.Parse(Console.ReadLine()!);
+
+    string tariff = currentHour switch
+    {
+        < 0 => "Ошибка",
+        < 6 => "Ночной тариф",
+        < 10 => "Утренний тариф",
+        < 18 => "Дневной тариф",
+        < 24 => "Вечерний тариф",
+        _ => "Ошибка"
+    };
+    Console.WriteLine(tariff);
+}
